@@ -68,7 +68,6 @@ CivicServer/venv/
 .claude/
 local/
 *.local.*
-CLAUDE.md
 tmpclaude-*
 build_out.txt
 publish_out.txt
