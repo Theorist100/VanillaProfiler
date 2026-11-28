@@ -178,3 +178,25 @@
 Никогда не упоминать инструмент, которым сделана работа (ИИ-ассистент, модель,
 что угодно) ни в сообщении коммита, ни в описании PR. Сообщение описывает **что
 и почему**, а не процесс.
+
+---
+
+# Специфика проекта
+
+## Публикация в Paradox Mods
+
+Когда пользователь просит опубликовать мод («пуш на парадокс мод» и подобное), публикация в
+этом репозитории выполняется без отдельного подтверждения:
+
+```
+dotnet publish VanillaProfiler.csproj -c Release -p:ModPublisherCommand=Update
+```
+
+ModPublisher уже настроен с токеном Paradox, вход не нужен; команда берёт `ModVersion` и
+`ChangeLog` из `Properties/PublishConfiguration.xml`. Перед запуском: версии в
+`VanillaProfiler.csproj` (`<Version>`) и `PublishConfiguration.xml` (`<ModVersion>`) совпадают,
+сборка чистая. После — в выводе есть «Mod metadata updating process finished successfully».
+
+Разрешение действует только здесь. В других модах на том же ModPublisher (CivicSurvival и
+другие) `dotnet publish` с `ModPublisherCommand=Update` запускается только по явной команде
+пользователя: он выкладывает мод игрокам.
